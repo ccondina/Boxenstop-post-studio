@@ -1,5 +1,5 @@
 // Offline-Speicher für Boxenstop Post-Studio. Version ändert sich automatisch mit jeder neuen index.html.
-const CACHE='boxenstop-post-studio-fa568828b1';
+const CACHE='boxenstop-post-studio-c3d210aaa1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('boxenstop-post-studio-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
